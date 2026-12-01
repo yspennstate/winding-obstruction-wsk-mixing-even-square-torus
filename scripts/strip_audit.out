@@ -1,0 +1,29 @@
+﻿[
+  {
+    "L": 6,
+    "H": 2,
+    "states": 858,
+    "winding_histogram": {
+      "(-6, 0)": 6,
+      "(0, 0)": 846,
+      "(6, 0)": 6
+    },
+    "flip_outcomes_checked": 39900,
+    "nonzero_conditional_laws_checked": 36,
+    "conditional_zero_mean_checks": 2574
+  },
+  {
+    "L": 3,
+    "H": 3,
+    "states": 12,
+    "winding_histogram": {
+      "(-3, -3)": 3,
+      "(-3, 3)": 3,
+      "(3, -3)": 3,
+      "(3, 3)": 3
+    },
+    "flip_outcomes_checked": 72,
+    "nonzero_conditional_laws_checked": 36,
+    "conditional_zero_mean_checks": 36
+  }
+]

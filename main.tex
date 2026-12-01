@@ -1,0 +1,530 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,caption,placeins,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\captionsetup{font=small,labelfont=bf,skip=7pt}
+\setlength{\emergencystretch}{1.5em}
+
+\hypersetup{
+  pdftitle={A winding obstruction to constant worst-start mixing of WSK dynamics on the even square torus},
+  pdfauthor={Yitzchak Shmalo},
+  pdfsubject={Log-log lower bound for worst-start mixing of Wang-Swendsen-Kotecky dynamics on even square tori}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\mix}{\mathrm{mix}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+
+\title{A winding obstruction to constant WSK mixing on even square tori}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{60J10, 82B20, 05C15}
+\keywords{Wang--Swendsen--Kotecky dynamics, proper three-colourings, square torus, mixing time, Kempe components, discrete cochains}
+
+\begin{document}
+
+\begin{abstract}
+We study the Wang--Swendsen--Koteck\'y (WSK) cluster Markov chain for proper three-colourings of the even square torus $(\mathbb{Z}/N\mathbb{Z})^2$, where each step picks one of the three colour pairs uniformly at random and flips each induced Kempe component independently with probability $1/2$.
+Answering a question of Wang, Yoshida, and Zhang, we prove that the worst-start total-variation mixing time is not uniformly bounded: with natural logarithms,
+$\liminf_{N \to \infty,\, N \text{ even}} t_{\mathrm{mix}, N}(1/4) / \log\log N \ge 1/\log 2$.
+The proof assigns a closed integer cochain to each Kempe component and shows that all nonzero component period vectors are primitive and mutually parallel.
+Consequently, a nonzero height winding preserves its line until hitting zero, while its magnitude evolves as a symmetric random-walk sum whose anti-concentration delays mixing from a tilted start.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+The Wang--Swendsen--Koteck\'y (WSK) cluster algorithm~\cite{WSK1989} is a nonlocal Markov chain for sampling proper $q$-colourings (zero-temperature antiferromagnetic Potts configurations) on a finite graph.
+Let $T_N$ be the even square torus with vertex set $(\Z / N\Z)^2$ ($N \ge 2$ even) and nearest-neighbour edges (taking the simple graph when $N = 2$; keeping parallel periodic edges defines the identical chain), and let $\Omega_N$ be the set of labelled proper colourings $\sigma : (\Z / N\Z)^2 \to \{0, 1, 2\}$ with uniform measure $\pi_N$.
+One step of the WSK chain $P_N$ chooses one of the three unordered colour pairs $\{a, b\} \subset \{0, 1, 2\}$ uniformly at random, decomposes the induced two-colour subgraph on $\sigma^{-1}(\{a, b\})$ into connected components (Kempe components), and independently swaps colours $a \leftrightarrow b$ on each component with probability $1/2$.
+Measuring worst-start convergence in total variation distance, we set
+\[
+d_N(t) = \max_{\sigma \in \Omega_N} \|P_N^t(\sigma, \cdot) - \pi_N\|_{\TV},
+\qquad
+t_{\mix, N}(1/4) = \min\{t \ge 0 : d_N(t) \le 1/4\}.
+\]
+
+On even square tori, ergodicity of the WSK chain is classical: see Ferreira and Sokal~\cite{FS1999} (Appendix~B) and Salas and Sokal~\cite{SS2022} (Theorem~2.6, crediting Burton--Henley, Ferreira--Sokal, and Mohar independently).
+Numerical studies by Ferreira and Sokal~\cite{FS1999} (Sections~2.1 and~5) and Sokal~\cite{Sokal2001} (Section~5, item~(e)) suggested constant-time equilibrium autocorrelation behaviour on the square torus.
+Recently, Wang, Yoshida, and Zhang~\cite{WYZ2026} proved rapid mixing bounds of order $O(q^2(\log n + \log\log q))$ for WSK on chordal and outerplanar graphs (Theorems~1.8 and~1.12) and an $\Omega_q(\log n)$ lower bound on paths (Theorem~1.13), and explicitly asked in Section~6 (second bullet) whether the worst-start mixing time $t_{\mix, N}(1/4)$ on even square tori is uniformly bounded by a constant.
+
+We resolve that question negatively by proving an explicit $\Omega(\log\log N)$ worst-start total-variation lower bound.
+Throughout, all logarithms without a subscript are natural, and an integer vector $(p, q) \in \Z^2$ is \emph{primitive} if $\gcd(|p|, |q|) = 1$.
+
+\begin{theorem}\label{thm:main}
+For every even integer $N \ge 6$, put $n_0 = 2\lfloor N / 6 \rfloor$.
+For every $0 < \alpha < 1/2$ and every integer $t \ge 0$,
+\begin{equation}\label{eq:finite}
+d_N(t) \ge \frac{1}{2} - 2\sum_{j=1}^t n_0^{-(1/2 - \alpha)\alpha^{j-1}}.
+\end{equation}
+In particular, taking $\alpha = 1/4$ gives
+\begin{equation}\label{eq:quarter}
+d_N(t) \ge \frac{1}{2} - 2\sum_{j=1}^t n_0^{-4^{-j}},
+\end{equation}
+and whenever $\log n_0 \ge 4$ and $t = \lfloor \log_4 \log n_0 \rfloor - 1$,
+\begin{equation}\label{eq:explicit}
+d_N(t) \ge \frac{1}{2} - \frac{2e^{-4}}{1 - e^{-12}} > 0.463 > \frac{1}{4}.
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:liminf}
+\liminf_{\substack{N \to \infty \\ N \text{ even}}}
+\frac{t_{\mix, N}(1/4)}{\log\log N} \ge \frac{1}{\log 2}.
+\end{equation}
+In particular, the worst-start mixing time $t_{\mix, N}(1/4)$ is not uniformly bounded.
+\end{theorem}
+
+Intuitively, why does a nonlocal cluster Markov chain that flips macroscopic Kempe components in a single move still require at least $(\log\log N) / \log 2$ steps to mix from a tilted configuration?
+Every proper $3$-colouring $\sigma$ on $T_N$ defines a closed integer $1$-cochain $\omega_\sigma$ (the signed colour increment along oriented edges) whose periods $W = (W_x, W_y) \in (6\Z)^2$ measure the net topological tilt of the lifted height function around the two cycles of the torus.
+For any chosen colour pair $\{a, b\}$, each Kempe component $C$ carries a closed integer cochain $\beta_C$ supported on edges of $C$, and we prove in Lemma~\ref{lem:component} that every nonzero component period vector $B_C$ is primitive and all $B_C$ are mutually parallel.
+When the current winding $W = 3 n u$ is nonzero (with $u \in \Z^2$ primitive), flipping Kempe components independently replaces $W$ by $W' = 3 u S_M$, where $S_M$ is a sum of $M \ge n$ independent fair $\pm 1$ signs along the exact same primitive line $u$.
+Because $S_M$ is spread over a scale of order $\sqrt{M} \ge \sqrt{n}$, anti-concentration ensures that $|S_M|$ remains at least $n^{\alpha}$ (for any $\alpha < 1/2$) with probability $1 - O(n^{\alpha - 1/2})$.
+Starting from a tilted colouring with diagonal winding $W_0 = (6\lfloor N/6\rfloor, 6\lfloor N/6\rfloor)$ (so $n_0 = 2\lfloor N/6\rfloor$), roughly $\log_2 \log N$ successive contractions keep the winding nonzero along the diagonal line $\{W_x = W_y \neq 0\}$, whereas reflection symmetry forces the uniform stationary measure $\pi_N$ to assign probability at most $1/2$ to that diagonal sector.
+
+Notice the sharp contrast with equilibrium autocorrelation observations: in Corollary~\ref{cor:observable} we prove that $\E[W' \mid \sigma] = 0$ from every colouring $\sigma$, so each winding coordinate has zero stationary autocorrelation at every positive lag and integrated autocorrelation time exactly $1/2$.
+Equally, Proposition~\ref{prop:diameter} shows that the transition graph of $P_N$ has diameter at most $6$ for every even $N \ge 2$, proving that uniformly bounded transition-graph diameter does not imply uniformly bounded worst-start mixing.
+
+\begin{example}\label{ex:tiny}
+Because $|W_x|, |W_y| \le N$ and $W \in (6\Z)^2$, every proper $3$-colouring on $T_2$ ($|\Omega_2| = 18$) and $T_4$ ($|\Omega_4| = 2{,}970$) has zero winding; exact integer-arithmetic matrix powers give $t_{\mix, 2}(1/4) = 5$ and $t_{\mix, 4}(1/4) = 15$.
+The smallest even torus admitting nonzero winding is $T_6$, where the colouring $\sigma_0(x, y) = x + y \pmod 3$ has winding $(6, 6)$ and $n_0 = 2$.
+\end{example}
+
+The rest of the paper is organized as follows.
+Section~\ref{sec:cochains} introduces closed discrete $1$-cochains on $T_N$, proves the vanishing determinant identity for locally disjoint cochains, and constructs the Kempe-component cochain decomposition (Lemma~\ref{lem:component}) together with the exact conditional winding law (Proposition~\ref{prop:law}) and zero-autocorrelation corollary (Corollary~\ref{cor:observable}).
+Section~\ref{sec:lower} proves the random-walk anti-concentration bound and Theorem~\ref{thm:main}.
+Section~\ref{sec:diameter} records the elementary diameter-$6$ bound and exponential mixing estimate (Proposition~\ref{prop:diameter}).
+Section~\ref{sec:comp} summarizes exact finite-kernel and cochain verification computations.
+Section~\ref{sec:open} outlines remaining open questions, and Appendix~\ref{app:symbols} collects the notation used throughout.
+
+\section{Closed cochains and Kempe-component periods}\label{sec:cochains}
+
+We orient edges of $T_N$ in either direction as needed.
+A real $1$-cochain $\eta$ is an antisymmetric function on oriented edges of $T_N$; it is \emph{closed} if the sum of $\eta$ around the four oriented boundary edges of every elementary unit square vanishes.
+The \emph{periods} $B_x(\eta)$ and $B_y(\eta)$ are the sums of $\eta$ along positively oriented horizontal and vertical coordinate cycles of length $N$; closure ensures these sums are independent of the chosen parallel cycle.
+Lifting $\eta$ to the universal cover $\Z^2$ yields a well defined potential function $F$ (unique up to an additive constant) satisfying $F(x + N, y) = F(x, y) + B_x(\eta)$ and $F(x, y + N) = F(x, y) + B_y(\eta)$, so the integral of $\eta$ around any closed walk on $T_N$ is an integer linear combination of $B_x(\eta)$ and $B_y(\eta)$.
+A closed cochain has $B_x(\eta) = B_y(\eta) = 0$ if and only if it is exact (the discrete gradient $df(v, w) = f(w) - f(v)$ of a function $f$ on the vertices of $T_N$).
+
+For a proper $3$-colouring $\sigma \in \Omega_N$, define its signed colour-increment cochain $\omega_\sigma$ on oriented edges $(v, w)$ by
+\[
+\omega_\sigma(v, w) =
+\begin{cases}
++1 & \text{if } \sigma(w) - \sigma(v) \equiv 1 \pmod 3, \\
+-1 & \text{if } \sigma(w) - \sigma(v) \equiv -1 \pmod 3.
+\end{cases}
+\]
+Around any elementary square, the sum of $\omega_\sigma$ is congruent to $0 \pmod 3$ and is a sum of four $\pm 1$ values, hence equals $0$.
+Thus $\omega_\sigma$ is closed.
+Its periods $W(\sigma) = (W_x(\sigma), W_y(\sigma)) = (B_x(\omega_\sigma), B_y(\omega_\sigma))$ are sums of $N$ signs (hence even, since $N$ is even) and multiples of $3$ (since colours return to their start mod $3$), giving
+\begin{equation}\label{eq:six}
+W(\sigma) \in (6\Z)^2.
+\end{equation}
+
+We next prove an elementary discrete wedge-product lemma for closed cochains with disjoint square supports.
+
+\begin{lemma}\label{lem:intersection}
+Suppose two closed real $1$-cochains $\eta, \xi$ on $T_N$ satisfy the following local disjointness property: on every elementary square of $T_N$, at least one of $\eta$ and $\xi$ vanishes on all four boundary edges. Then
+\[
+B_x(\eta) B_y(\xi) - B_y(\eta) B_x(\xi) = 0.
+\]
+\end{lemma}
+
+\begin{proof}
+Lift $\eta$ and $\xi$ to potentials $F, G : \Z^2 \to \mathbb{R}$.
+Triangulate every unit square $[i, i+1] \times [j, j+1]$ along the same diagonal, and extend $F$ and $G$ affinely across each triangle to obtain continuous piecewise-affine functions on $\mathbb{R}^2$.
+On every elementary square, at least one of $F$ and $G$ is constant on all four corners and therefore constant on both triangles, so the exterior $2$-form $dF \wedge dG$ vanishes identically on both triangles.
+On the other hand, applying Stokes' formula to each triangle inside the fundamental square $Q = [0, N]^2$ cancels all interior edges and gives
+\[
+0 = \int_Q dF \wedge dG = \int_{\partial Q} F\,dG.
+\]
+Along the right and left sides of $Q$, $F(N, y) - F(0, y) = B_x(\eta)$ and $dG$ integrates to $B_y(\xi)$, contributing $B_x(\eta) B_y(\xi)$.
+Along the bottom and top sides (oriented counterclockwise), $F(x, 0) - F(x, N) = -B_y(\eta)$ and $dG$ integrates to $B_x(\xi)$, contributing $-B_y(\eta) B_x(\xi)$.
+Hence $B_x(\eta) B_y(\xi) - B_y(\eta) B_x(\xi) = 0$.
+\end{proof}
+
+Now fix a colouring $\sigma \in \Omega_N$ and an unordered colour pair $\{a, b\}$, ordering $(a, b, c)$ as a cyclic permutation of $(0, 1, 2)$.
+Let $\mathcal{C}$ be the set of Kempe components (connected components of the subgraph of $T_N$ induced by $\sigma^{-1}(\{a, b\})$).
+For each component $C \in \mathcal{C}$, define the integer $1$-cochain $\beta_C$ on oriented edges $(v, w)$ by
+\[
+\beta_C(v, w) =
+\begin{cases}
++1 & \text{if } v, w \in C,\ \sigma(v) = a,\ \sigma(w) = b, \\
+-1 & \text{if } v, w \in C,\ \sigma(v) = b,\ \sigma(w) = a, \\
+0 & \text{otherwise},
+\end{cases}
+\]
+and write $B_C = (B_x(\beta_C), B_y(\beta_C))$ for its period vector (well defined once Lemma~\ref{lem:component} proves closure).
+
+\begin{lemma}[Kempe-component cochain decomposition]\label{lem:component}
+For every $\sigma \in \Omega_N$ and every cyclic ordering $(a, b, c)$ of $(0, 1, 2)$:
+\begin{enumerate}
+\item each component cochain $\beta_C$ ($C \in \mathcal{C}$) is closed;
+\item the total winding decomposes as
+\begin{equation}\label{eq:sum}
+W(\sigma) = 3 \sum_{C \in \mathcal{C}} B_C;
+\end{equation}
+\item for every pair $C, D \in \mathcal{C}$, the period vectors $B_C$ and $B_D$ are parallel (allowing zero vectors);
+\item every nonzero period vector $B_C$ is primitive in $\Z^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Define $f : \{0, 1, 2\} \to \{-1, 0, 1\}$ by $f(a) = 1$, $f(b) = -1$, and $f(c) = 0$, and let $df(v, w) = f(\sigma(w)) - f(\sigma(v))$.
+Checking all three oriented colour transitions $(a \to b, b \to c, c \to a)$ gives the exact cochain identity
+\begin{equation}\label{eq:decomposition}
+\omega_\sigma = 3 \sum_{C \in \mathcal{C}} \beta_C + df.
+\end{equation}
+Consider any elementary square of $T_N$.
+If two boundary edges of the square carry colours $\{a, b\}$, then either they share a vertex (so they lie in the same Kempe component) or they are opposite edges of the square, in which case all four vertices of the square carry colours $\{a, b\}$ and the square itself joins them into one Kempe component.
+Hence at most one cochain $\beta_C$ is nonzero on the boundary of any given square.
+Because $\omega_\sigma$ and $df$ are both closed, summing~\eqref{eq:decomposition} around each square shows that every $\beta_C$ is closed, proving~(1).
+Taking periods in~\eqref{eq:decomposition} (using that $df$ has zero periods) proves~(2), and Lemma~\ref{lem:intersection} applied to $\beta_C$ and $\beta_D$ proves~(3).
+
+To prove~(4), fix $C \in \mathcal{C}$ and define $g(v) = \mathbf{1}_{\{\sigma(v) = b\}}$ for $v \in C$.
+On edges with both endpoints in $C$, $\beta_C = dg$; on all other edges, $\beta_C = 0$.
+Consider the connected components $K$ of the subgraph of $T_N$ induced by $V(T_N) \setminus C$.
+If some component $K$ has both a neighbour $v_a \in C$ of colour $a$ and a neighbour $v_b \in C$ of colour $b$, join $v_a$ to $v_b$ by a path inside $C$ (along which $\beta_C$ integrates to $g(v_b) - g(v_a) = 1$) and return from $v_b$ to $v_a$ through $K$ using the two attachment edges (along which $\beta_C \equiv 0$).
+The integral of $\beta_C$ around this closed walk equals $1$.
+Because every closed-walk integral is an integer linear combination of $B_x(\beta_C)$ and $B_y(\beta_C)$, we must have $\gcd(|B_x(\beta_C)|, |B_y(\beta_C)|) = 1$, so $B_C$ is primitive.
+If no such $K$ exists, then every component $K$ of $V(T_N) \setminus C$ is adjacent in $C$ to vertices of at most one colour (all $a$, all $b$, or none).
+Extending $g$ constantly on each $K$ to match the colour of its neighbours in $C$ (or setting $g = 0$ if $K$ has no neighbours in $C$) yields a global vertex function on $T_N$ whose discrete gradient equals $\beta_C$ on every edge inside $C$, across the boundary of $C$, and inside $V(T_N) \setminus C$.
+Hence $\beta_C$ is exact and $B_C = 0$, proving~(4).
+\end{proof}
+
+Figure~\ref{fig:cochain} illustrates the lifted height surface and parallel primitive Kempe-component cochains on a tilted $6 \times 6$ torus colouring.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_cochain_winding_torus.pdf}
+\caption{Lifted height and Kempe-component cochain decomposition on the tilted $6 \times 6$ colouring $\sigma_0(x, y) = x + y \pmod 3$, which has winding $W = (6, 6) = 3 \cdot 2 \cdot (1, 1)$.
+Each induced $\{a, b\}$-subgraph decomposes into two parallel wrapping Kempe components carrying primitive period vectors $B_C = (1, 1)$; independent component swaps keep the next winding on the same line $(1, 1)$.}
+\label{fig:cochain}
+\end{figure}
+
+Lemma~\ref{lem:component} yields the exact conditional law of the winding after a single WSK step.
+
+\begin{proposition}[Exact conditional winding law]\label{prop:law}
+Suppose $\sigma \in \Omega_N$ has nonzero winding $W(\sigma) = 3 n u$, where $u \in \Z^2$ is primitive and $n = \gcd(|W_x(\sigma)|, |W_y(\sigma)|)/3 > 0$.
+Conditional on $\sigma$ and on any chosen colour pair $\{a, b\}$, there exists an even integer $M \ge n$ (the number of Kempe components with $B_C \neq 0$) such that the winding $W'$ after one WSK update has the exact distribution
+\begin{equation}\label{eq:law}
+W' = 3 u S_M, \qquad S_M = \varepsilon_1 + \dots + \varepsilon_M,
+\end{equation}
+where $\varepsilon_1, \dots, \varepsilon_M$ are independent uniform $\{-1, +1\}$ random variables.
+In particular, the line spanned by $W$ cannot change before $W$ first hits $0$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:component}, all nonzero $B_C$ are primitive and parallel to $W(\sigma) = 3 n u \neq 0$, so each nonzero $B_C$ equals $+u$ or $-u$.
+Let $M$ be the number of components $C \in \mathcal{C}$ with $B_C \neq 0$.
+Equation~\eqref{eq:sum} implies $M \ge n$ and $M \equiv n \pmod 2$.
+By~\eqref{eq:six}, $n$ is even, so $M$ is even.
+Swapping colours $a \leftrightarrow b$ on a Kempe component $C$ preserves every Kempe component's vertex set, reverses the sign of $\beta_C$ (hence $B_C \mapsto -B_C$), and leaves $\beta_D$ unchanged for every $D \neq C$.
+Because components are flipped independently with probability $1/2$, equation~\eqref{eq:sum} gives $W' = 3 \sum_{C : B_C \neq 0} \varepsilon_C B_C \overset{d}{=} 3 u S_M$, absorbing initial signs into the symmetric signs $\varepsilon_i$.
+\end{proof}
+
+\begin{remark}[Zero winding is not absorbing]\label{rem:zero}
+Proposition~\ref{prop:law} makes no claim at $W = 0$: once the chain reaches zero winding, subsequent updates can leave $W = 0$ in a new direction.
+For example, on $T_6$, starting from $\sigma_0(x, y) = x + y \pmod 3$ (which has two $\{0, 1\}$ Kempe components with $B_C = (1, 1)$), flipping one component produces a colouring with $W = 0$, and flipping that same component again restores $W = (6, 6)$.
+\end{remark}
+
+\begin{corollary}[Zero stationary autocorrelation of winding]\label{cor:observable}
+For every $\sigma \in \Omega_N$ (including zero-winding states), $\E[W' \mid \sigma] = 0$.
+Consequently, for every even $N \ge 6$, each coordinate of $W$ has positive stationary variance, zero stationary autocorrelation at every lag $k \ge 1$, and integrated autocorrelation time $\tau_{\mathrm{int}} = 1/2 + \sum_{k \ge 1} \rho(k) = 1/2$.
+\end{corollary}
+
+\begin{proof}
+For any colouring $\sigma$ and any colour pair, flipping Kempe components independently gives $W' = 3 \sum_{C \in \mathcal{C}} \varepsilon_C B_C$ with independent mean-zero signs $\varepsilon_C$, so $(P_N W_x)(\sigma) = (P_N W_y)(\sigma) = 0$.
+Hence $(P_N^k W_i)(\sigma) = 0$ for every lag $k \ge 1$.
+For even $N \ge 6$, the tilted colouring $\sigma_0$ built in Section~\ref{sec:lower} has nonzero winding coordinates, and transposing colours $1 \leftrightarrow 2$ reverses $W$, proving positive stationary variance under $\pi_N$ and $\rho(k) = 0$ for all $k \ge 1$.
+\end{proof}
+
+\section{Anti-concentration and proof of Theorem~\ref{thm:main}}\label{sec:lower}
+
+We pair the exact conditional law~\eqref{eq:law} with an elementary anti-concentration bound for sums of an even number of fair signs.
+
+\begin{lemma}\label{lem:anticonc}
+Let $S_M = \varepsilon_1 + \dots + \varepsilon_M$ be a sum of an even positive number $M$ of independent uniform $\{-1, +1\}$ random variables.
+Then $\max_{r \in \Z} \PP(S_M = r) \le M^{-1/2}$.
+Consequently, for every real $b \ge 1$, every $0 < \alpha < 1/2$, and every even integer $M \ge b$,
+\begin{equation}\label{eq:smallball}
+\PP\bigl(|S_M| < b^{\alpha}\bigr) \le 2\, b^{\alpha - 1/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The largest atom of $S_{2k}$ is the central binomial probability $p_{2k} = 2^{-2k}\binom{2k}{k}$.
+We check by induction on $k \ge 0$ that $p_{2k} \le (2k + 1)^{-1/2}$: at $k = 0$, $p_0 = 1$, and for the step from $k$ to $k + 1$,
+\[
+p_{2k+2}^2 = \left(\frac{2k+1}{2k+2}\right)^2 p_{2k}^2
+\le \frac{(2k+1)^2}{(2k+2)^2 (2k+1)}
+= \frac{2k+1}{(2k+2)^2}
+\le \frac{1}{2k+3},
+\]
+since $(2k+1)(2k+3) = 4k^2 + 8k + 3 < 4k^2 + 8k + 4 = (2k+2)^2$.
+Thus $p_M \le (M + 1)^{-1/2} \le M^{-1/2}$.
+Because $M$ is even, $S_M$ takes only even integer values; the open interval $(-b^{\alpha}, b^{\alpha})$ contains at most $2 \lfloor b^{\alpha} / 2 \rfloor + 1 \le b^{\alpha} + 1 \le 2 b^{\alpha}$ even integers (since $b^{\alpha} \ge 1$).
+Multiplying by the maximum atom probability $M^{-1/2} \le b^{-1/2}$ proves~\eqref{eq:smallball}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix an even integer $N \ge 6$ and set $L = 6\lfloor N / 6 \rfloor$ and $n_0 = L / 3 = 2\lfloor N / 6 \rfloor \ge 2$.
+Because $L \le N$ and both $L$ and $N$ are even, we can choose a sequence of $N$ increments in $\{-1, +1\}$ whose sum equals $L$ (namely $(N+L)/2$ entries of $+1$ and $(N-L)/2$ entries of $-1$).
+Let $h : \Z \to \Z$ be the cumulative sum starting at $h(0) = 0$ with periodic increment sequence of period $N$, so $h(x + N) = h(x) + L$ for all $x \in \Z$.
+Because $3 \mid L$, the map
+\[
+\sigma_0(x, y) = h(x) + h(y) \pmod 3
+\]
+is well defined on $T_N$, proper (neighbouring vertices differ by $\pm 1 \pmod 3$), and has winding $W(\sigma_0) = (L, L) = 3 n_0 (1, 1)$.
+(When $6 \mid N$, this reduces simply to $\sigma_0(x, y) = x + y \pmod 3$.)
+
+Let $(\sigma_j)_{j \ge 0}$ be the WSK chain started at $\sigma_0$, write $W_j = W(\sigma_j)$, and set $n_j = \gcd(|W_{j,x}|, |W_{j,y}|)/3$ when $W_j \neq 0$, with $n_j = 0$ if $W_j = 0$.
+Fix $0 < \alpha < 1/2$ and define the deterministic thresholds $b_j = n_0^{\alpha^j}$ for $j \ge 0$ (so $b_0 = n_0$ and $b_j \ge 1$).
+On any history through step $j - 1$ satisfying $n_{j-1} \ge b_{j-1}$ (which forces $W_{j-1} \neq 0$), Proposition~\ref{prop:law} gives $M \ge n_{j-1} \ge b_{j-1}$ for every colour pair, and Lemma~\ref{lem:anticonc} yields
+\[
+\PP\bigl(n_j < b_j \mid \sigma_0, \dots, \sigma_{j-1}\bigr)
+\le 2\, b_{j-1}^{\alpha - 1/2}
+= 2\, n_0^{-(1/2 - \alpha)\alpha^{j-1}}.
+\]
+Taking a union bound over the first step $1 \le j \le t$ at which $n_j < b_j$ occurs gives
+\begin{equation}\label{eq:survival}
+\PP_{\sigma_0}\bigl(n_j \ge b_j \text{ for all } 0 \le j \le t\bigr)
+\ge 1 - 2\sum_{j=1}^t n_0^{-(1/2 - \alpha)\alpha^{j-1}}.
+\end{equation}
+On the event in~\eqref{eq:survival}, $W_j$ never hits $0$ during steps $0, \dots, t$, so by Proposition~\ref{prop:law} its direction remains $(1, 1)$ throughout; in particular $\sigma_t$ belongs to the diagonal sector
+\[
+A = \bigl\{\sigma \in \Omega_N : W_x(\sigma) = W_y(\sigma) \neq 0\bigr\}.
+\]
+Under the reflection $(x, y) \mapsto (x, -y)$ of $T_N$, the uniform measure $\pi_N$ is preserved and $A$ maps bijectively onto $\{\sigma \in \Omega_N : W_x(\sigma) = -W_y(\sigma) \neq 0\}$, which is disjoint from $A$.
+Therefore $\pi_N(A) \le 1/2$.
+Comparing $\PP_{\sigma_0}(\sigma_t \in A)$ from~\eqref{eq:survival} with $\pi_N(A) \le 1/2$ gives
+\[
+d_N(t) \ge \PP_{\sigma_0}(\sigma_t \in A) - \pi_N(A)
+\ge \frac{1}{2} - 2\sum_{j=1}^t n_0^{-(1/2 - \alpha)\alpha^{j-1}},
+\]
+proving~\eqref{eq:finite}, and setting $\alpha = 1/4$ gives~\eqref{eq:quarter}.
+
+For~\eqref{eq:explicit}, suppose $\log n_0 \ge 4$ and $t = \lfloor \log_4 \log n_0 \rfloor - 1 \ge 0$.
+Set $a = (\log n_0) / 4^t \ge 4$.
+Reversing the index $r = t - j$ in~\eqref{eq:quarter} and using $4^r \ge 1 + 3r$ for every integer $r \ge 0$ gives
+\[
+2\sum_{j=1}^t n_0^{-4^{-j}}
+= 2\sum_{r=0}^{t-1} e^{-a 4^r}
+\le 2\sum_{r=0}^{\infty} e^{-a(1 + 3r)}
+= \frac{2 e^{-a}}{1 - e^{-3a}}
+\le \frac{2 e^{-4}}{1 - e^{-12}} < 0.037,
+\]
+so $d_N(t) > 0.463 > 1/4$ (including $t = 0$, where the sum is empty).
+
+Finally, fix any constant $0 < c < 1/\log 2$.
+Choose $\alpha \in (0, 1/2)$ sufficiently close to $1/2$ that $c \log(1/\alpha) < 1$, and put $t = \lfloor c \log\log n_0 \rfloor$.
+Writing $\delta = 1/2 - \alpha > 0$, each term in~\eqref{eq:finite} is bounded by its largest ($j = t$) term, giving
+\[
+2\sum_{j=1}^t n_0^{-\delta \alpha^{j-1}}
+\le 2t \exp\!\left(-\delta\, (\log n_0)\, \alpha^{c \log\log n_0}\right)
+= 2t \exp\!\left(-\delta\, (\log n_0)^{1 - c\log(1/\alpha)}\right)
+\longrightarrow 0
+\]
+as $N \to \infty$.
+Hence $d_N(t) \ge 1/2 - o(1) > 1/4$ for all sufficiently large even $N$, so $t_{\mix, N}(1/4) \ge \lfloor c \log\log n_0 \rfloor$.
+Since $n_0 \sim N/3$, dividing by $\log\log N$ and letting $c \uparrow 1/\log 2$ establishes~\eqref{eq:liminf}.
+\end{proof}
+
+Figure~\ref{fig:mixing} illustrates the exact conditional binomial law~\eqref{eq:law} for $N = 6, 12, 24$, the $O(N^{-1/2})$ one-step probability of hitting zero winding, and the explicit lower bound~\eqref{eq:quarter}.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_wsk_mixing_lower_bound.pdf}
+\caption{Exact conditional winding transitions and the resulting mixing lower bound.
+Panel~(a) shows the exact binomial sign-sum distributions $S_M$ of Proposition~\ref{prop:law} for $\sigma_0$ at $N = 6, 12, 24$ ($M = N/3$).
+Panel~(b) shows the one-step probability $\PP(W' = 0 \mid \sigma_0) = 2^{-M}\binom{M}{M/2} \le M^{-1/2}$.
+Panel~(c) compares the explicit lower bound~\eqref{eq:quarter} with the threshold $1/4$ as $N$ grows.}
+\label{fig:mixing}
+\end{figure}
+
+\section{Transition-graph diameter and an elementary upper bound}\label{sec:diameter}
+
+The divergence in Theorem~\ref{thm:main} does not come from a growing transition-graph diameter: as the standard bipartite orientation argument shows, every two colourings on $T_N$ lie at graph distance at most $6$.
+
+\begin{proposition}\label{prop:diameter}
+For every even $N \ge 2$, every colouring $\sigma \in \Omega_N$ can reach the canonical staggered colouring $\sigma_{\mathrm{can}}$ (colour $0$ on even vertices $x + y \equiv 0 \pmod 2$, colour $1$ on odd vertices) in three WSK steps of positive probability.
+Consequently, the transition graph of $P_N$ has diameter at most $6$, and
+\begin{equation}\label{eq:upper}
+t_{\mix, N}(1/4) \le 3\left\lceil 27\, 2^{3N^2 / 2} \log 4 \right\rceil.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Given any $\sigma \in \Omega_N$, first choose the colour pair $\{0, 1\}$.
+Because every connected $\{0, 1\}$-component is bipartite with colour classes aligned to the even/odd parity of $T_N$ up to reversal, flipping each misaligned component places colour $0$ on even vertices and colour $1$ on odd vertices throughout $\sigma^{-1}(\{0, 1\})$, leaving colour $2$ untouched.
+Next choose $\{0, 2\}$: every even vertex of colour $2$ has only odd neighbours, which now have colour $1$ or $2$, so none has colour $0$; thus every even vertex of colour $2$ is an isolated component in $\{0, 2\}$ and flipping those components turns all even vertices to colour $0$.
+Finally choose $\{1, 2\}$: every odd vertex of colour $2$ has only even neighbours of colour $0$, so flipping those isolated vertices turns all odd vertices to colour $1$, reaching $\sigma_{\mathrm{can}}$.
+By reversibility of $P_N$, any two colourings connect in at most $6$ steps.
+
+In any step, picking one representative vertex from each induced two-colour component gives an independent set of $T_N$, whose cardinality is at most $N^2 / 2$ (as $T_N$ has a perfect matching).
+Thus any prescribed flip pattern has probability at least $\frac{1}{3} 2^{-N^2/2}$, and the three-step path to $\sigma_{\mathrm{can}}$ has probability at least $p = 27^{-1} 2^{-3N^2/2}$ uniformly in $\sigma$.
+Writing $P_N^3(\sigma, \cdot) = p \delta_{\sigma_{\mathrm{can}}} + (1 - p) R_\sigma$ gives a common-atom coupling with contraction $d_N(3k) \le (1 - p)^k \le e^{-pk}$, proving~\eqref{eq:upper}.
+\end{proof}
+
+Combining Theorem~\ref{thm:main} and Proposition~\ref{prop:diameter} refutes any heuristic expecting uniformly bounded transition-graph diameter to force $O(1)$ worst-start mixing: the $3$-step canonical paths exist universally, but their probabilities decay exponentially in $N^2$.
+
+\section{Finite-kernel and cochain verification}\label{sec:comp}
+
+As an empirical complement to the universal proofs, we ran four standalone Python verification scripts (\texttt{explore.py}, \texttt{audit.py}, \texttt{strip\_audit.py}, and \texttt{independent\_audit.py}) checking exact transition kernels, integer-arithmetic mixing bounds, direct edge-cochain decompositions, and conditional winding laws.
+Table~\ref{tab:checks} summarizes the verified exact computations.
+
+For $N = 2$ ($|\Omega_2| = 18$, $2$ symmetry orbits, $120$ nonzero kernel entries), exact rational matrix powers give $d_2(4) = 911 / 3456 > 1/4$ and $d_2(5) = 2201 / 10368 \le 1/4$, certifying $t_{\mix, 2}(1/4) = 5$.
+For $N = 4$ ($|\Omega_4| = 2{,}970$, $22$ symmetry orbits, $457{,}512$ nonzero kernel entries), the kernel is $A / 768$ with integer matrix $A$; propagating probability vectors on the integer lattice $2^{-40}\Z$ (accumulating total $\ell^1$ rounding error at most $t |\Omega_4| 2^{-40}$) certifies
+\[
+0.2635703 < d_4(14) < 0.2635705,
+\qquad
+0.2461399 < d_4(15) < 0.2461401,
+\]
+giving $t_{\mix, 4}(1/4) = 15$ strictly via integer arithmetic.
+Because nonzero windings first appear at side length $6$, direct edge-cochain verification was executed across all $858$ colourings of the $6 \times 2$ periodic strip ($39{,}900$ exact pair-and-subset outcomes), all $98{,}466$ colourings of the $4 \times 6$ torus ($108$ nonzero-winding conditional distributions), and $600$ larger even square tori up to $N = 72$ (including $143$ nonzero-winding states with both coordinate and oblique windings).
+Every checked configuration satisfied square closure, single-active-component support, period primitivity, pairwise parallelism, the sum identity~\eqref{eq:sum}, zero conditional mean winding, and the exact binomial law~\eqref{eq:law}.
+All computations serve strictly as empirical checks supplementing the analytic proofs.
+
+\begin{table}[tbp]
+\centering
+\caption{Summary of exact finite-kernel and discrete-cochain verification suites.}
+\label{tab:checks}
+\small
+\begin{tabular}{@{}p{0.38\linewidth}p{0.38\linewidth}r@{}}
+\toprule
+Finite domain / suite & Quantity verified (exact / integer) & Errors \\
+\midrule
+Even torus $T_2$ ($18$ colourings, $2$ orbits) & Exact rational kernel, $t_{\mix,2}(1/4) = 5$ & 0 \\
+Even torus $T_4$ ($2{,}970$ colourings, $22$ orbits) & Integer-grid kernel ($2^{-40}\Z$), $t_{\mix,4}(1/4) = 15$ & 0 \\
+Periodic strip $6 \times 2$ ($858$ colourings) & $39{,}900$ outcomes, $36$ nonzero-winding laws & 0 \\
+Periodic torus $4 \times 6$ ($98{,}466$ colourings) & All $108$ nonzero-winding binomial laws & 0 \\
+Even square tori $6 \le N \le 72$ ($600$ states) & Direct cochain closure, primitivity, parallelism & 0 \\
+Tilted starts $6 \le N \le 128$ (even) & Winding $(6\lfloor N/6\rfloor, 6\lfloor N/6\rfloor)$ & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\section{Open questions}\label{sec:open}
+
+Theorem~\ref{thm:main} disproves uniform $O(1)$ worst-start total-variation mixing for WSK on even square tori by proving $t_{\mix, N}(1/4) \ge (1/\log 2 - o(1))\log\log N$.
+Several major questions remain open:
+\begin{enumerate}
+\item What is the true asymptotic order of the worst-start mixing time $t_{\mix, N}(1/4)$ on $T_N$? In particular, is $t_{\mix, N}(1/4) = O(\log\log N)$ or does it grow faster (for example, logarithmically or polynomially in $N$)?
+\item Does the spectral gap (inverse relaxation time) of $P_N$ remain uniformly bounded away from zero as $N \to \infty$ along even integers, or does it decay to zero?
+\item How does worst-start WSK mixing behave on higher-dimensional even tori $(\Z/N\Z)^d$ ($d \ge 3$) or for $q \ge 4$ colours, where the height-function representation changes structure?
+\end{enumerate}
+
+\section*{Acknowledgements and funding}
+This paper builds directly on the prior work of Wang, Swendsen, and Koteck\'y~\cite{WSK1989} on the cluster dynamics and of Ferreira, Salas, and Sokal~\cite{FS1999,Sokal2001,SS2022} on bipartite ergodicity and autocorrelation times. It answers the worst-start mixing question of Wang, Yoshida, and Zhang~\cite{WYZ2026}, distinguishing what was previously known in the literature from the new contributions proved here (the Kempe-component cochain primitivity and parallelism theorem, the exact conditional sign-sum winding law, the $\Omega(\log\log N)$ worst-start mixing lower bound, and the zero-autocorrelation corollary for winding coordinates). Research, literature checks, and computational verification were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/winding-obstruction-wsk-mixing-even-square-torus}
+archive the LaTeX source files, vector figures, verification outputs, and all four Python verification scripts (\texttt{explore.py}, \texttt{audit.py}, \texttt{strip\_audit.py}, and \texttt{independent\_audit.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper builds on the prior work of the human mathematicians cited in the references (including \cite{WYZ2026,Sokal2001,FS1999,SS2022}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 6 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.1), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 4 Neon and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled literature checks, proof drafting, counterexample searches, exact-arithmetic Python kernel and cochain scripts, and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and failed proofs, dead-end branches, and refuted lemmas were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (original journal PDFs and pinned arXiv versions), checking external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed Python verification scripts combining exact rational and integer-grid kernel arithmetic (tolerance $2^{-40}$ on $T_4$ and exact integer arithmetic with tolerance $0$ on $T_2$, $6 \times 2$ strips, and $4 \times 6$ tori) across over 100000 cases (including 600 larger configurations up to $N \le 72$ and starting-state checks for even $N \le 128$), re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, symbol table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\appendix
+
+\section{Table of symbols}\label{app:symbols}
+
+Table~\ref{tab:symbols} lists the main symbols used in the paper and where each is first introduced.
+
+\begin{table}[hbp]
+\centering
+\caption{Symbols used throughout the paper.}
+\label{tab:symbols}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.54\linewidth}p{0.16\linewidth}@{}}
+\toprule
+Symbol & Meaning & Where defined \\
+\midrule
+$N, T_N, \Omega_N$ & Even side length, torus $(\Z/N\Z)^2$, proper $3$-colourings & Section~\ref{sec:intro} \\
+$P_N, \pi_N$ & WSK transition kernel and uniform stationary measure & Section~\ref{sec:intro} \\
+$d_N(t), t_{\mix, N}(1/4)$ & Worst-start total-variation distance and $1/4$-mixing time & Section~\ref{sec:intro} \\
+$n_0, \alpha, \delta, c$ & Initial magnitude $2\lfloor N/6\rfloor$, contraction exponent $0 < \alpha < 1/2$, $1/2-\alpha$, constant & Theorem~\ref{thm:main} \\
+$\eta, \xi, B_x, B_y$ & Closed $1$-cochains on $T_N$ and their coordinate cycle periods & Section~\ref{sec:cochains} \\
+$F, G, Q$ & Lifted potentials on $\Z^2$ and fundamental square $[0,N]^2$ & Lemma~\ref{lem:intersection} \\
+$\omega_\sigma, W = (W_x, W_y)$ & Signed colour-increment cochain and winding period vector in $(6\Z)^2$ & Section~\ref{sec:cochains} \\
+$\mathcal{C}, C, \beta_C, B_C$ & Kempe components for $\{a, b\}$, component cochain, period vector & Lemma~\ref{lem:component} \\
+$f, g, K$ & Vertex potential for $\omega_\sigma$, indicator on $C$, complement component & Lemma~\ref{lem:component} \\
+$u, n, M, S_M, \varepsilon_i$ & Primitive direction, magnitude $n$, active component count, sign sum & Proposition~\ref{prop:law} \\
+$p_{2k}, b, b_j$ & Central binomial probability $2^{-2k}\binom{2k}{k}$, lower barrier $n_0^{\alpha^j}$ & Section~\ref{sec:lower} \\
+$\sigma_0, L, h, A$ & Tilted initial colouring, winding $6\lfloor N/6\rfloor$, step function, diagonal sector & Section~\ref{sec:lower} \\
+$\sigma_{\mathrm{can}}, p, R_\sigma$ & Canonical staggered colouring, three-step lower bound, residual kernel & Proposition~\ref{prop:diameter} \\
+$\PP, \E, \tau_{\mathrm{int}}, \rho(k)$ & Probability, expectation, integrated autocorrelation time, lag-$k$ correlation & Section~\ref{sec:cochains} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+
+\bibitem{FS1999}
+S. J. Ferreira and A. D. Sokal,
+\emph{Antiferromagnetic Potts models on the square lattice: a high-precision Monte Carlo study},
+J. Stat. Phys. 96 (1999), 461--530, arXiv:cond-mat/9811345.
+
+\bibitem{SS2022}
+J. Salas and A. D. Sokal,
+\emph{Ergodicity of the Wang--Swendsen--Koteck\'y algorithm on several classes of lattices on the torus},
+J. Phys. A: Math. Theor. 55 (2022), 415004, arXiv:2206.13126.
+
+\bibitem{Sokal2001}
+A. D. Sokal,
+\emph{A personal list of unsolved problems concerning lattice gases and antiferromagnetic Potts models},
+Markov Process. Related Fields 7 (2001), 21--38, arXiv:cond-mat/0004231.
+
+\bibitem{WSK1989}
+J.-S. Wang, R. H. Swendsen, and R. Koteck\'y,
+\emph{Antiferromagnetic Potts models},
+Phys. Rev. Lett. 63 (1989), 109--112.
+
+\bibitem{WYZ2026}
+C. Wang, Y. Yoshida, and Z. Zhang,
+\emph{Approximate colorwise tensorization of entropy and optimal mixing of the Wang--Swendsen--Koteck\'y dynamics},
+arXiv:2607.10119, 2026.
+
+\bibitem{MathBrainRepo}
+Y. Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit 44fc2652c52c, \url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y. Shmalo,
+\emph{Math Brain},
+Zenodo, doi:10.5281/zenodo.24150837, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y. Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit adfee1819ee9, \url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}

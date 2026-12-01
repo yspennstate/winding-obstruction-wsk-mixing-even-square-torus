@@ -1,0 +1,10 @@
+﻿certificate 2 5
+certificate 4 15
+stress {'N': 6, 'configurations': 144, 'nonzero_winding': 44, 'winding_vectors': 8}
+stress {'N': 8, 'configurations': 144, 'nonzero_winding': 32, 'winding_vectors': 9}
+stress {'N': 10, 'configurations': 144, 'nonzero_winding': 44, 'winding_vectors': 8}
+stress {'N': 12, 'configurations': 144, 'nonzero_winding': 54, 'winding_vectors': 18}
+stress {'N': 18, 'configurations': 144, 'nonzero_winding': 60, 'winding_vectors': 32}
+stress {'N': 24, 'configurations': 144, 'nonzero_winding': 66, 'winding_vectors': 32}
+stress {'N': 36, 'configurations': 144, 'nonzero_winding': 65, 'winding_vectors': 33}
+all independent audits passed
